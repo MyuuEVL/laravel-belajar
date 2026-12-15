@@ -9,9 +9,16 @@ class TaskController extends Controller
 {
     public function index()
     {
-        $tasks = Task::orderBy('is_done')->orderBy('due_date')->get();
+        $tasks = Task::orderBy('is_done')
+            ->orderBy('due_date')
+            ->get();
 
         return view('tasks.index', compact('tasks'));
+    }
+
+    public function show(Task $task)
+    {
+        return view('tasks.show', compact('task'));
     }
 
     public function create()
