@@ -9,7 +9,7 @@ class TaskController extends Controller
 {
     public function index()
     {
-        $tasks = Task::latest()->get();
+        $tasks = Task::orderBy('is_done')->orderBy('due_date')->get();
 
         return view('tasks.index', compact('tasks'));
     }
@@ -21,30 +21,52 @@ class TaskController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'due_date' => 'nullable|date',
         ]);
 
-        Task::create($data);
+        Task::create($validated);
 
-        return redirect()->route('tasks.index');
+        return redirect()->route('tasks.index')
+            ->with('success', 'Tugas berhasil ditambahkan.');
     }
 
-    // Bagian temanmu
     public function edit(Task $task)
     {
-        //
+        return view('tasks.edit', compact('task'));
     }
 
     public function update(Request $request, Task $task)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'due_date' => 'nullable|date',
+        ]);
+
+        $task->update($validated);
+
+        return redirect()->route('tasks.index')
+            ->with('success', 'Tugas berhasil diperbarui.');
     }
 
     public function destroy(Task $task)
     {
-        //
+        $task->delete();
+
+        return redirect()->route('tasks.index')
+            ->with('success', 'Tugas berhasil dihapus.');
+    }
+
+    public function toggle(Task $task)
+    {
+        $task->update(['is_done' => ! $task->is_done]);
+
+        return redirect()->route('tasks.index')
+            ->with('success', $task->is_done
+                ? 'Tugas ditandai selesai.'
+                : 'Tugas dikembalikan ke belum selesai.');
     }
 }

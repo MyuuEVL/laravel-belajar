@@ -12,4 +12,12 @@ class Task extends Model
         'due_date',
         'is_done',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'due_date' => 'date',
+            'is_done' => 'boolean',
+        ];
+    }
 }

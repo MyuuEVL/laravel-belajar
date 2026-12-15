@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TaskController;
+use Illuminate\Support\Facades\Route;
 
-Route::resource('tasks', TaskController::class)->except('show');
+Route::get('/', fn () => redirect()->route('tasks.index'));
 
-Route::redirect('/', '/tasks');
+Route::patch('tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
+
+Route::resource('tasks', TaskController::class);
