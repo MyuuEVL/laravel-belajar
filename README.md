@@ -18,7 +18,7 @@ Selesai jika: semua fitur jalan, judul kosong ditolak, dan data tetap ada setela
 
 Roadmap
 Ini yang perlu dibuat. Centang setiap selesai.
-[ ] Fitur edit tugas
-[ ] Fitur hapus tugas
-[ ] Fitur tandai tugas selesai
-[ ] Desain halaman daftar, tambah, dan edit
+[X] Fitur edit tugas
+[X] Fitur hapus tugas
+[X] Fitur tandai tugas selesai
+[X] Desain halaman daftar, tambah, dan edit
